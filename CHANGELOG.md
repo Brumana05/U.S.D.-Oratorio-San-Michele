@@ -25,3 +25,5 @@
 - **v1,22** – Distinte per tutti (link per categoria, tutti vuoti, solo Admin li imposta; niente Coppa Brescia per Prima Squadra, Juniores, Under 14). Richieste amichevoli solo a Direttore e Admin.
 - **v1,23** – Iscrizione con scelta Genitore/Giocatore/Staff e approvazione dell'Admin; ruoli Genitore e Giocatore in sola consultazione (calendario e convocazioni); pulsante per eliminare tutti gli utenti tranne l'Admin; regole aggiornate.
 - **v1,24** – Allenamenti: nuova scelta Ritardo (presente ma in ritardo), contata a parte nelle Statistiche e segnata sul calendario dell'atleta.
+- **v1,25** – Segreteria: anagrafe di tutte le categorie + PDF; pulsante Aggiungi a schermata Home; sezione Visita Medica (file e data, Rinnova, storico) con avvisi a 45/30/15 giorni e a scadenza avvenuta.
+- **v1,26** – Direttore: sezione Visite mediche (stato, file, avvisi di scadenza) in sola consultazione.

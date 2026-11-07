@@ -60,6 +60,12 @@ service cloud.firestore {
       allow update: if isAdmin() || (isStaff() && resource.data.team == me().team && request.resource.data.team == me().team);
       allow delete: if isAdmin() || (isStaff() && resource.data.team == me().team);
     }
+    match /medfiles/{id} {
+      allow read: if isAdmin() || (hasProfile() && me().role in ['segreteria','direttore']) || (isStaff() && resource.data.team == me().team);
+      allow create: if isAdmin() || (isStaff() && request.resource.data.team == me().team);
+      allow update: if isAdmin() || (isStaff() && resource.data.team == me().team && request.resource.data.team == me().team);
+      allow delete: if isAdmin() || (isStaff() && resource.data.team == me().team);
+    }
     match /ratings/{id} {
       allow read: if canSee(resource.data.team);
       allow create: if rateOk() && (isAdmin() || (isStaff() && request.resource.data.team == me().team));

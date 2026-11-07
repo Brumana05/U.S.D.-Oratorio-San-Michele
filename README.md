@@ -101,3 +101,13 @@ Le password degli utenti creati dalla v1,11 in poi sono salvate in chiaro in Fir
 ## Novità v1,24 – Ritardo
 - In **Allenamenti** ogni atleta ha tre scelte: **Presente**, **Ritardo**, **Assente**. *Ritardo* = presente ma arrivato in ritardo: conta come presenza (percentuali, valutazioni) e viene contato a parte.
 - **Statistiche:** nuovo riquadro **Ritardi** per ogni atleta; nel calendario dell'atleta i giorni di ritardo sono segnati con **R** (giallo) e il riepilogo del mese mostra presenze, ritardi e assenze. L'elenco degli allenamenti mostra quanti ragazzi sono arrivati in ritardo.
+
+## Novità v1,25
+- **Segreteria:** vede l'Anagrafica di tutte le categorie (sola consultazione) e la scarica in **PDF** (una categoria o tutte).
+- **Aggiungi a schermata Home:** pulsante in Home e nella schermata di accesso. Dove il telefono lo permette crea subito la scorciatoia, altrimenti mostra le istruzioni passo passo per iPhone/Android/computer.
+- **Visita medica** (Anagrafica, tutti i giocatori): data + file PDF o JPG (le foto sono ridotte in automatico, i PDF fino a 2,5 MB). Vale **un anno**. Pulsante **Rinnova** (chiede la data in cui è stata fatta; il file nuovo è facoltativo) e storico delle visite precedenti.
+- **Avvisi di scadenza:** a 45 giorni (un mese e mezzo), 30 giorni (un mese), 15 giorni e quando è **scaduta**, a Admin, Segreteria e staff della categoria: finestra *Notifiche* all'ingresso e numero rosso sul pulsante Anagrafica (conta tutte le visite in scadenza o scadute finché non si rinnovano).
+- I file delle visite stanno in Firestore (sezione `medfiles`), leggibili solo da Admin, Segreteria e staff della categoria. Il Backup contiene le date ma **non** i file. **Ripubblica `firestore.rules`.**
+
+## Novità v1,26
+- Il **Direttore** ha il pulsante **Visite mediche**: per ogni categoria vede lo stato di ogni giocatore (valida, in scadenza, scaduta, senza visita), può scaricare i file e riceve gli stessi avvisi di scadenza. Sola consultazione (non rinnova). Non vede l'Anagrafica completa con i telefoni. **Ripubblica `firestore.rules`.**
