@@ -111,3 +111,7 @@ Le password degli utenti creati dalla v1,11 in poi sono salvate in chiaro in Fir
 
 ## Novità v1,26
 - Il **Direttore** ha il pulsante **Visite mediche**: per ogni categoria vede lo stato di ogni giocatore (valida, in scadenza, scaduta, senza visita), può scaricare i file e riceve gli stessi avvisi di scadenza. Sola consultazione (non rinnova). Non vede l'Anagrafica completa con i telefoni. **Ripubblica `firestore.rules`.**
+
+## Novità v1,27 – Nuove categorie
+- Aggiunte le categorie **Pulcini 2016/17**, **Pulcini 2018**, **Pulcini 2019** e **Pulcini 2020/21/22** (ora le categorie sono 11). Compaiono in tutti i menù: scelta categoria, creazione utenti, iscrizioni, calendario, Anagrafica, import Excel (colonna *Categoria*), link Distinte.
+- Per le nuove categorie valgono le impostazioni standard: convocazione con il foglio generico, Distinte Campionato e Coppa Brescia, nessuna valutazione (attive solo per Under 14 e Under 15). Per cambiare uno di questi punti basta chiedere. Le regole di Firebase non cambiano.

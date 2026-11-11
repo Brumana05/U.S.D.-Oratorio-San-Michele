@@ -90,7 +90,7 @@ a.tile{text-decoration:none;color:var(--ink)}
 <div class="shell"><aside class="band l"><img id="bl" src="logo-club.png" alt="U.S.D. Oratorio San Michele"></aside><div id="app"></div><aside class="band r"><span>Società Affiliata</span><img src="logo-union.jpg" alt="Union Brescia"></aside></div>
 <script type="module">
 
-const TEAMS=["Prima Squadra","Juniores","Allievi Under 16","Giovanissimi Under 15","Giovanissimi Under 14","Esordienti Under 13","Esordienti Under 12"];
+const TEAMS=["Prima Squadra","Juniores","Allievi Under 16","Giovanissimi Under 15","Giovanissimi Under 14","Esordienti Under 13","Esordienti Under 12","Pulcini 2016/17","Pulcini 2018","Pulcini 2019","Pulcini 2020/21/22"];
 const ROLES={admin:"Admin",allenatore:"Allenatore",collaboratore:"Collaboratore Tecnico",dirigente:"Dirigente",direttore:"Direttore",presidente:"Presidente",dirgenerale:"Direttore Generale",dirsportivo:"Direttore Sportivo",segreteria:"Segreteria",genitore:"Genitore",giocatore:"Giocatore"};
 import {firebaseConfig} from "./firebase-config.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -100,7 +100,7 @@ const cols=["users","players","trainings","matches"],S={users:[],players:[],trai
 const configured=!!(firebaseConfig&&firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith("INCOLLA"));
 let app,auth,db,secApp;
 if(configured){app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);secApp=initializeApp(firebaseConfig,"sec")}
-const VER="1,26",club=()=>S.settings.name||"U.S.D. Oratorio San Michele",logo=()=>S.settings.logo||"logo-club.png";
+const VER="1,27",club=()=>S.settings.name||"U.S.D. Oratorio San Michele",logo=()=>S.settings.logo||"logo-club.png";
 let me=null,ready=false,boot=false,uns=[],view="home",team=TEAMS[0],open=null,editP=null,err="",pend=false,setupMode=false,msg="",msgErr=false;
 const $=id=>document.getElementById(id),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fd=d=>d?new Date(d+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";

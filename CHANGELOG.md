@@ -27,3 +27,4 @@
 - **v1,24** – Allenamenti: nuova scelta Ritardo (presente ma in ritardo), contata a parte nelle Statistiche e segnata sul calendario dell'atleta.
 - **v1,25** – Segreteria: anagrafe di tutte le categorie + PDF; pulsante Aggiungi a schermata Home; sezione Visita Medica (file e data, Rinnova, storico) con avvisi a 45/30/15 giorni e a scadenza avvenuta.
 - **v1,26** – Direttore: sezione Visite mediche (stato, file, avvisi di scadenza) in sola consultazione.
+- **v1,27** – Nuove categorie: Pulcini 2016/17, Pulcini 2018, Pulcini 2019, Pulcini 2020/21/22.
