@@ -10,6 +10,9 @@ service cloud.firestore {
     function mgr(){ return hasProfile() && (me().role == 'admin' || viewer()); }
     function canSee(t){ return hasProfile() && !fam() && (me().role == 'admin' || viewer() || me().team == t); }
     function canSeeMC(t){ return hasProfile() && (me().role == 'admin' || viewer() || me().team == t); }
+    function smm(){ return hasProfile() && me().role == 'socialmm'; }
+    function canSeeP(t){ return canSee(t) || smm(); }
+    function canSeeM(t){ return canSeeMC(t) || smm(); }
     function setupDone(){ return exists(/databases/$(database)/documents/config/setup); }
     function rateOk(){ return request.resource.data.team == 'Giovanissimi Under 14' || (request.resource.data.team == 'Giovanissimi Under 15' && request.resource.data.kind == 'm'); }
 
@@ -45,14 +48,15 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
     match /players/{id} {
-      allow read: if canSee(resource.data.team);
+      allow read: if canSeeP(resource.data.team);
       allow create: if isAdmin() || (isStaff() && request.resource.data.team == me().team);
       allow update: if isAdmin() || (isStaff() && resource.data.team == me().team && request.resource.data.team == me().team);
       allow delete: if isAdmin() || (isStaff() && resource.data.team == me().team);
     }
     match /matches/{id} {
-      allow read: if canSeeMC(resource.data.team);
-      allow create, update, delete: if mgr();
+      allow read: if canSeeM(resource.data.team);
+      allow create, delete: if mgr();
+      allow update: if mgr() || (smm() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gf','ga']));
     }
     match /convocations/{id} {
       allow read: if canSeeMC(resource.data.team);
